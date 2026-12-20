@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FaceSense</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>FaceSense</h1>
+    <span class="tag">100% local</span>
+    <span id="status" class="status">conectando…</span>
+  </header>
+
+  <main>
+    <section class="left">
+      <div class="video">
+        <img id="stream" src="/stream" alt="Câmera ao vivo">
+      </div>
+      <h2>Na câmera agora</h2>
+      <div id="live" class="live"><p class="muted">Nenhum rosto detectado.</p></div>
+    </section>
+
+    <aside class="right">
+      <div class="card">
+        <h2>Cadastrar pessoa</h2>
+        <form id="enroll">
+          <label>Nome <input name="name" required autocomplete="off"></label>
+          <label>CPF <input name="cpf" id="cpf" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off"></label>
+          <label>Observações <input name="notes" autocomplete="off"></label>
+          <label class="file">Fotos (opcional)
+            <input type="file" name="files" accept="image/*" multiple>
+          </label>
+          <p class="hint">Sem fotos, o cadastro usa a webcam: fique sozinho de frente para a câmera e mexa levemente a cabeça por ~3 segundos.</p>
+          <button type="submit">Cadastrar</button>
+          <p id="enroll-msg" class="msg"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Pessoas cadastradas <span id="people-count" class="muted"></span></h2>
+        <ul id="people" class="people"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Eventos recentes</h2>
+        <ul id="events" class="events"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

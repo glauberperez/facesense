@@ -1,0 +1,13 @@
+# Biometric data: never commit
+data/
+*.db
+
+# Models (downloaded at runtime)
+*.onnx
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
